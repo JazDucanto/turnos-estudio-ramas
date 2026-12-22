@@ -1,0 +1,123 @@
+/* Los colores del local: verde y madera. Para otro negocio, se cambian solo estos. */
+:root {
+  --verde: #25573f;
+  --verde-oscuro: #173c2d;
+  --hoja: #8dbd83;
+  --hoja-clara: #e6f0e1;
+  --madera: #a86d3a;
+  --madera-oscura: #7a4a24;
+  --madera-clara: #f1dfc8;
+  --fondo: #ffffff;
+  --texto: #1d2b24;
+  --texto-suave: #55645b;
+  --linea: #d8e0d6;
+}
+
+/* Las letras van en la misma carpeta, así la página no depende de otro sitio. */
+@font-face { font-family: Titulos; src: url(titulos.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Textos; src: url(textos.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.0625rem/1.5 Textos, system-ui, sans-serif; }
+h1, h2, legend { font-family: Titulos, Georgia, serif; font-weight: 400; }
+a { color: inherit; text-underline-offset: 3px; }
+
+/* --- Portada --- */
+header { position: relative; height: min(clamp(19rem, 44vh, 26rem), 90vw); background: var(--verde); color: #fff; overflow: hidden; }
+header img { position: absolute; inset: 0; width: 100%; height: 100%; }
+header div { position: relative; max-width: 66rem; margin: auto; padding: 2rem 1.25rem; }
+header p { margin: 0 0 .5rem; font-weight: 500; }
+h1 { margin: 0; max-width: 5.5em; font-size: clamp(2.125rem, 6vw, 4rem); line-height: 1.05; text-wrap: balance; }
+
+main { max-width: 66rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+fieldset { border: 0; margin: 0 0 2.5rem; padding: 0; scroll-margin-top: 1.25rem; }
+legend { padding: 0; margin-bottom: .875rem; font-size: 1.5rem; line-height: 1.2; }
+
+/*
+ * Cada opción es un radio común, transparente y encima de su etiqueta.
+ * Así se ve como queremos y sigue funcionando con teclado y lector de pantalla.
+ */
+.opcion { position: relative; display: block; }
+.opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion > span { display: flex; align-items: center; transition: background-color .15s, color .15s; }
+.opcion input:checked + span { background: var(--verde); color: #fff; }
+.opcion input:focus-visible + span { outline: 3px solid var(--madera); outline-offset: 2px; }
+@media (hover: hover) {
+  .opcion input:not(:checked, :disabled):hover + span { background: var(--hoja-clara); }
+}
+
+/* Servicios: como la lista de precios del local */
+.lista .opcion { border-bottom: 1px solid var(--linea); }
+.lista .opcion:has(:checked) { border-color: transparent; }
+.lista .opcion > span { min-height: 4rem; padding: .625rem .875rem; border-radius: 12px; }
+.lista b { flex: 1; font-size: 1.125rem; font-weight: 600; }
+.lista small { display: block; font-size: .9375rem; font-weight: 400; color: var(--texto-suave); }
+.lista input:checked + span small { color: #d5e6d2; }
+.precio { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+#extras { margin: .5rem 0; padding: .75rem .875rem; background: var(--hoja-clara); border-radius: 12px; }
+#caja-largo { display: flex; align-items: center; gap: .75rem; min-height: 44px; cursor: pointer; }
+#caja-largo input { appearance: none; flex: none; width: 3rem; height: 1.75rem; margin: 0; padding: 3px; border-radius: 1rem; background: #7d8f83; cursor: pointer; transition: background-color .15s; }
+#caja-largo input::before { content: ""; display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: transform .15s; }
+#caja-largo input:checked { background: var(--verde); }
+#caja-largo input:checked::before { transform: translateX(1.25rem); }
+#nota-senia { margin: .25rem 0; font-size: .9375rem; }
+
+/* Profesionales: un círculo con la inicial */
+.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: .5rem; }
+.personas .opcion > span { flex-direction: column; gap: .5rem; height: 100%; padding: .875rem .25rem; border-radius: 12px; text-align: center; line-height: 1.2; font-weight: 500; }
+.personas i { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--madera-clara); color: var(--madera-oscura); font: 400 1.5rem Titulos, Georgia, serif; }
+.personas svg { width: 1.875rem; fill: var(--verde); }
+.personas .opcion:first-child i { background: #cfe3c9; }
+
+/* Calendario: siete columnas, de lunes a domingo */
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; max-width: 30rem; text-align: center; }
+.calendario abbr { padding-bottom: .25rem; color: var(--texto-suave); font-size: .875rem; text-decoration: none; }
+.calendario .opcion > span { flex-direction: column; justify-content: center; height: 3.375rem; border-radius: 12px; background: var(--hoja-clara); font-size: 1.125rem; font-weight: 600; line-height: 1.1; }
+.calendario small { font-size: .8125rem; font-weight: 500; }
+.calendario input:disabled { cursor: default; }
+.calendario input:disabled + span { background: none; color: #7b877f; font-weight: 400; }
+
+/* Horarios */
+#horas h3 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; color: var(--texto-suave); }
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); gap: .5rem; margin-bottom: 1.25rem; }
+.horas .opcion > span { justify-content: center; min-height: 3rem; border-radius: 12px; background: var(--hoja-clara); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Resumen: la tabla de madera */
+#turno { padding: 1.5rem 1.25rem; border-radius: 16px; background: var(--madera-clara); scroll-margin-top: 1.25rem; }
+#turno:has(#paso-datos[hidden]) { display: none; } /* en el celular aparece recién al final */
+#turno h2, #listo h2 { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.1; }
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #d9bd9a; }
+dt { color: #6b4a2c; }
+dd { margin: 0; font-weight: 600; text-align: right; }
+#paso-datos label { display: block; margin: 1rem 0 .25rem; font-weight: 500; }
+#paso-datos input { width: 100%; min-height: 3rem; padding: .5rem .875rem; border: 1px solid var(--madera); border-radius: 12px; background: #fff; color: inherit; font: inherit; }
+#ayuda-telefono { margin: .375rem 0 0; font-size: .9375rem; color: #6b4a2c; }
+button { width: 100%; min-height: 3.5rem; margin-top: 1.5rem; border: 0; border-radius: 12px; background: var(--verde); color: #fff; font: 600 1.125rem Textos, system-ui, sans-serif; cursor: pointer; }
+button:hover { background: var(--verde-oscuro); }
+button:disabled { opacity: .65; cursor: wait; }
+button:focus-visible, #paso-datos input:focus-visible, #caja-largo input:focus-visible, a:focus-visible { outline: 3px solid var(--madera); outline-offset: 2px; }
+
+#aviso { margin: 0; padding: 1rem 0; font-weight: 500; }
+#aviso:empty { display: none; }
+#aviso.error { margin-top: 1rem; padding: .875rem 1rem; border-radius: 12px; background: #fde8dc; color: #7c2d12; }
+
+#listo { max-width: 34rem; margin: auto; padding: 1.75rem 1.25rem; border-radius: 16px; background: var(--madera-clara); }
+#listo:focus { outline: none; }
+#listo p { margin: 1.25rem 0 0; }
+#listo strong { overflow-wrap: anywhere; }
+
+/* En pantallas anchas, el resumen acompaña al costado desde el principio. */
+@media (min-width: 56rem) {
+  header div { padding-top: 4.5rem; }
+  main { padding-top: 3rem; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 4rem; align-items: start; }
+  #turno, #turno:has(#paso-datos[hidden]) { display: block; position: sticky; top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
